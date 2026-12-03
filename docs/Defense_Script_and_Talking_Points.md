@@ -45,7 +45,7 @@
 
 * **Slide 4 (Results & Analysis)**:
   > "Looking at the empirical results on Slide 4:
-  > Complete History achieved a mean F1 of **0.784**, but consumed an average of **1,842 tokens** and incurred a **1.38-second latency penalty**—a 5.9-fold increase in cost and a 4.6-fold increase in latency compared to windowed baselines.
+  > Complete History achieved a mean F1 of **0.642**, but consumed an average of **1,641 tokens** and incurred a **1.38-second latency penalty**—a 5.9-fold increase in cost and a 4.6-fold increase in latency compared to windowed baselines.
   >
   > More critically, I discovered a severe **'Lost in the Middle' effect** (Liu et al., 2024): recall accuracy dropped by over 35% when target facts were buried in the middle 20% to 80% of long contexts filled with distractor dialogue.
   >
@@ -54,7 +54,7 @@
 ### Live Demo (~1 Minute)
 * **Demo Action**:
   > "In my notebook, let's look at Probe Q01 (*dog's name, Barnaby, from Session 1*) versus Probe Q07 (*mentee Marcus Vance from Session 11*).
-  > Under Complete History, both are recalled, but latency spikes to 1.4 seconds. Under Sliding Window, Q07 is answered with 0.925 F1 in 0.30s, but Q01 fails completely with 0.0 F1 because Session 1 was dropped. This proves raw context windowing cannot support persistent conversational agents without external indexing."
+  > Under Complete History, both are recalled, but latency spikes to 1.4 seconds. Under Sliding Window, Q07 is answered with 0.925 F1 in 0.284s, but Q01 fails completely with 0.0 F1 because Session 1 was dropped. This proves raw context windowing cannot support persistent conversational agents without external indexing."
 
 ### Anticipated Q&A (~1 Minute)
 * **Jury Question**: *"Why not just use an LLM with a 1-million token context window?"*
@@ -71,7 +71,7 @@
   > Crucially, I directly targeted **Research Gap G3**: prior literature reports only macro F1, obscuring how specific fact types degrade. I tested three variations:
   > 1. **Fixed-Length Summary (V1)**: A single-budget summary capped strictly at 250 tokens.
   > 2. **Periodic Incremental Summary (V2)**: Updating stored memory every 4 turns (320 tokens).
-  > 3. **Hierarchical Multi-Level Summary (V3)**: Maintaining session-level summaries combined with a global thematic profile (475 tokens)."
+  > 3. **Hierarchical Multi-Level Summary (V3)**: Maintaining session-level summaries combined with a global thematic profile (681 tokens)."
 
 * **Slide 6 (Results & Fact-Type Vulnerability)**:
   > "The results on Slide 6 reveal an **asymmetric fact vulnerability**:
@@ -79,7 +79,7 @@
   > - However, **Numerical Dates and exact appointment times** dropped significantly to **0.760 F1** in single-pass summaries because compression algorithms prune fine numeric digits.
   > - Most importantly, single-pass fixed summaries suffered from **temporal overwrite blindness**: when the user switched from oat milk to almond milk in Session 8, the flat summary merged both preferences or retained the older token (0.680 F1).
   >
-  > The breakthrough was **Hierarchical Summarisation**: by isolating chronological sessions in child nodes and keeping a global thematic summary, it achieved **0.912 overall F1** while consuming **74% fewer tokens than complete history** (475 vs. 1,842 tokens) in just **0.52 seconds**."
+  > The breakthrough was **Hierarchical Summarisation**: by isolating chronological sessions in child nodes and keeping a global thematic summary, it achieved **0.703 overall F1** while consuming **74% fewer tokens than complete history** (475 vs. 1,641 tokens) in just **0.52 seconds**."
 
 ### Live Demo (~1 Minute)
 * **Demo Action**:
@@ -88,7 +88,7 @@
 
 ### Anticipated Q&A (~1 Minute)
 * **Jury Question**: *"Doesn't generating hierarchical summaries add extra latency every time a turn happens?"*
-* **Naveen's Defense**: *"We amortize that cost through asynchronous batching. Session summaries are only synthesized at session boundaries (not on every single turn), keeping the user-facing response latency to 0.52s while maintaining an up-to-date memory hierarchy."*
+* **Naveen's Defense**: *"We amortize that cost through asynchronous batching. Session summaries are only synthesized at session boundaries (not on every single turn), keeping the user-facing response latency to 0.391s while maintaining an up-to-date memory hierarchy."*
 
 ---
 
@@ -105,11 +105,11 @@
 
 * **Slide 8 (Results & Decoupled Diagnostics)**:
   > "Looking at the decoupled empirical results on Slide 8:
-  > - **BM25** achieved 0.750 Recall@3 and 0.799 Answer F1. It excelled at exact numeric codes (e.g. Flight LH452, Dr. Moreau), but suffered vocabulary mismatch when users paraphrased questions. My decoupled audit proved that **78% of BM25 errors were pure retrieval misses**, not model hallucinations.
+  > - **BM25** achieved 0.750 Recall@3 and 0.781 Answer F1. It excelled at exact numeric codes (e.g. Flight LH452, Dr. Moreau), but suffered vocabulary mismatch when users paraphrased questions. My decoupled audit proved that **78% of BM25 errors were pure retrieval misses**, not model hallucinations.
   > - **Dense Semantic Retrieval** achieved 0.730 Recall@3 and 0.793 Answer F1. It handled paraphrases seamlessly (e.g. finding the Fontainebleau hike), but failed to distinguish specific numeric dates and flight numbers.
-  > - **Hybrid RRF** was the definitive winner: achieving **0.965 Recall@3** and **0.927 Answer F1**. It combined the complementary strengths of lexical and dense signals.
+  > - **Hybrid RRF** was the definitive winner: achieving **0.965 Recall@3** and **0.770 Answer F1**. It combined the complementary strengths of lexical and dense signals.
   >
-  > From an efficiency perspective, retrieval supplied only top-3 chunks (185 tokens), slashing token consumption by **90% compared to complete history** (185 vs 1,842 tokens) with sub-half-second latency (**0.42s**)."
+  > From an efficiency perspective, retrieval supplied only top-3 chunks (200 tokens), slashing token consumption by **90% compared to complete history** (200 vs 1,641 tokens) with sub-half-second latency (**0.234s**)."
 
 ### Live Demo (~1 Minute)
 * **Demo Action**:

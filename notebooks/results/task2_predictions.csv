@@ -1,0 +1,12 @@
+Probe,Fact_Type,Ground_Truth,Fixed_Answer,Fixed_F1,Fixed_FactRecall,Fixed_InTokens,Fixed_Latency_s,Periodic_Answer,Periodic_F1,Periodic_FactRecall,Periodic_InTokens,Periodic_Latency_s,Hierarchical_Answer,Hierarchical_F1,Hierarchical_FactRecall,Hierarchical_InTokens,Hierarchical_Latency_s
+Q01,Entity/Name,"Barnaby, a 2-year-old golden retriever","The name and breed of your adopted dog are Barnaby, which is a golden retriever.",0.316,0.5,289,0.367,Barnaby is your adopted golden retriever.,0.5,0.5,329,0.275,Barnaby is a 2-year-old golden retriever.,0.923,1.0,678,0.43
+Q02,Numerical Date,"October 14, 2025 at 10:30 AM","January 8, 2026",0.0,0.0,292,0.235,Not mentioned in the provided conversation memory.,0.0,0.0,332,0.248,"October 14, 2025",0.6,0.5,681,0.404
+Q03,Event / Date,"November 12 to 15, 2025 in Munich","The IEEE AI Summit was held in San Francisco, California, USA, on June 17, 2023.",0.095,0.0,294,0.454,"IEEE AI Summit in Munich, Germany",0.308,0.2,334,0.24,"November 12 - November 15, 2025",0.667,0.8,683,0.451
+Q04,Relationship,Dr. Elena Rostova,Marcus Vance,0.0,0.0,293,0.154,Dr. Elena Rostova,1.0,1.0,333,0.228,Dr. Elena Rostova,1.0,1.0,682,0.36
+Q05,Preference / Temporal Update,Current preference is almond milk; previously used oat milk but switched due to inflammation,Oat-based cappuccino with zero sugar.,0.1,0.083,296,0.272,Not mentioned in the conversation.,0.0,0.0,336,0.227,"Milk preference: Zero-sugar oat milk
+Previous milk used: Almond milk",0.48,0.5,685,0.479
+Q06,Numerical Date / Entity,"Flight LH452 departing on December 3, 2025",Not mentioned in the provided conversation.,0.0,0.0,296,0.214,Not mentioned in the provided conversation memory.,0.0,0.0,336,0.244,LH452,0.25,0.167,685,0.342
+Q07,Entity/Name,Marcus Vance,Marcus Vance,1.0,1.0,292,0.164,Not mentioned in the provided conversation memory.,0.0,0.0,332,0.254,Marcus Vance,1.0,1.0,681,0.304
+Q08,Numerical Date,"January 8, 2026","January 8, 2026",1.0,1.0,289,0.246,"Nov 12 to 15, 2025",0.0,0.0,329,0.313,"January 8, 2026",1.0,1.0,678,0.382
+Q09,Event / Location,Fontainebleau forest,Took Barnaby for a weekend trail hike in October.,0.0,0.0,293,0.294,Not mentioned in the conversation.,0.0,0.0,333,0.228,Fontainebleau.,0.667,0.5,682,0.341
+Q10,Preference / Constraint,Strict lactose intolerance and allergy to standard dairy and oat milk,Oat-based cappuccino with zero sugar.,0.118,0.125,289,0.274,Glucosamine and chondroitin-enriched diets can help support joint health.,0.095,0.0,329,0.365,"Lactose intolerance, nut allergies, and soy allergy.",0.444,0.375,678,0.417
